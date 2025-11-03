@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Gallery with Categories</title>
+  <link rel="stylesheet" href="gallary.css">
+  <style>
+    
+  </style>
+</head>
+<body>
+
+  <h1 class="title">Image Gallery with Categories</h1>
+
+  <!-- Category Filter Buttons -->
+  <div class="filter-buttons">
+    <button onclick="filterImages('all')" class="active">All</button>
+    <button onclick="filterImages('nature')">Nature</button>
+    <button onclick="filterImages('mountains')">Mountains</button>
+    <button onclick="filterImages('rivers')">Rivers</button>
+  </div>
+
+  <!-- Image Gallery -->
+  <div class="gallery">
+    <img src="kashmir1.jpg" class="nature mountains" alt="Nature" onclick="openLightbox(0)">
+    <img src="kahmir2.jpg" class="nature rivers" alt="Nature" onclick="openLightbox(1)">
+    <img src="kashmir3.jpg" class="mountains" alt="Mountains" onclick="openLightbox(2)">
+    <img src="kashmir4.jpg" class="rivers" alt="Rivers" onclick="openLightbox(3)">
+    <img src="kashmir5.jpg" class="nature" alt="Nature" onclick="openLightbox(4)">
+    <img src="kashmir6.jpg" class="mountains" alt="Mountains" onclick="openLightbox(5)">
+    <img src="kashmir7.webp" class="nature mountains" alt="Nature" onclick="openLightbox(6)">
+    <img src="kashmir9.webp" class="nature rivers" alt="Nature" onclick="openLightbox(7)">
+    <img src="kashmir9.webp" class="mountains" alt="Mountains" onclick="openLightbox(8)">
+    <img src="kashmir10.jpg" class="rivers" alt="Rivers" onclick="openLightbox(9)">
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img class="lightbox-img" id="lightboxImg">
+    <button class="prev" onclick="changeImage(-1)">&#10094;</button>
+    <button class="next" onclick="changeImage(1)">&#10095;</button>
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    const images = document.querySelectorAll(".gallery img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    // Lightbox functions
+    function openLightbox(index) {
+      currentIndex = index;
+      lightbox.style.display = "block";
+      lightboxImg.src = images[currentIndex].src;
+    }
+
+    function closeLightbox() {
+      lightbox.style.display = "none";
+    }
+
+    function changeImage(direction) {
+      currentIndex += direction;
+      if (currentIndex < 0) currentIndex = images.length - 1;
+      if (currentIndex >= images.length) currentIndex = 0;
+      lightboxImg.src = images[currentIndex].src;
+    }
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.style.display === "block") {
+        if (e.key === "ArrowRight") changeImage(1);
+        if (e.key === "ArrowLeft") changeImage(-1);
+        if (e.key === "Escape") closeLightbox();
+      }
+    });
+
+    // Category Filter
+    function filterImages(category) {
+      const imgs = document.querySelectorAll(".gallery img");
+      const buttons = document.querySelectorAll(".filter-buttons button");
+
+      buttons.forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+
+      imgs.forEach(img => {
+        if (category === "all" || img.classList.contains(category)) {
+          img.style.display = "block";
+        } else {
+          img.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
